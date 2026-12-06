@@ -427,7 +427,7 @@ compile_ffmpeg()
     --enable-avutil \
     --enable-swscale \
     --enable-demuxer=mov,matroska,avi \
-    --enable-muxer=matroska \
+    --enable-muxer=matroska,mp4 \
     --enable-decoder=h264,hevc,vp9,av1,mpeg4,vp8,prores \
     --enable-parser=h264,hevc,vp9,av1,mpeg4,vp8 \
     --enable-protocol=file \

@@ -26,7 +26,7 @@ download_gettext "${GETTEXT_LEGACY_VERSION}" "40e21f07b71199fb2796fc43cee8263592
 
 wget "https://www.lua.org/ftp/${LUA_VERSION}.tar.gz" --no-check-certificate
 
-wget "https://github.com/LuaJIT/LuaJIT/archive/63c8f1a9b479ba5518cf6a170ff7729178bc3cfd.tar.gz" -O "${LUAJIT_VERSION}.tar.gz" --no-check-certificate
+wget "https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz" -O "${LUAJIT_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://github.com/anholt/libepoxy/archive/refs/tags/1.5.10.tar.gz" -O "${LIBEPOXY_VERSION}.tar.gz" --no-check-certificate
 
@@ -51,7 +51,7 @@ wget "https://github.com/madler/zlib/releases/download/v1.4/${ZLIB_VERSION}.tar.
 
 wget "https://github.com/KhronosGroup/OpenGL-Registry/tarball/6af574a14089ccfee87efe230ebcdd8742859813" -O "${OPENGL_VERSION}.tar.gz" --no-check-certificate
 
-wget "https://github.com/KhronosGroup/EGL-Registry/tarball/8e56e86e65687697ef54114cdb1afabdfac756bf" -O "${EGL_VERSION}.tar.gz" --no-check-certificate
+wget "https://github.com/KhronosGroup/EGL-Registry/tarball/aa39a34729e6d20b0b982e279c351976a5c91075" -O "${EGL_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/${JPEG_TURBO_VERSION}.tar.gz" --no-check-certificate
 
@@ -69,7 +69,7 @@ wget "https://github.com/nih-at/libzip/releases/download/v1.12.1/${LIBZIP_VERSIO
 BOOST_DOWNLOAD_NAME="boost-1.92.0-cmake"
 wget "https://github.com/boostorg/boost/releases/download/boost-1.92.0/${BOOST_DOWNLOAD_NAME}.tar.xz" -O "${BOOST_VERSION}.tar.xz" --no-check-certificate
 
-FAST_FLOAT_DOWNLOAD_NAME="v8.3.3.tar.gz"
+FAST_FLOAT_DOWNLOAD_NAME="v9.0.0.tar.gz"
 wget "https://github.com/fastfloat/fast_float/archive/refs/tags/${FAST_FLOAT_DOWNLOAD_NAME}" -O "${FAST_FLOAT_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://ffmpeg.org/releases/${FFMPEG_VERSION}.tar.gz" --no-check-certificate
