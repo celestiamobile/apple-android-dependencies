@@ -16,7 +16,7 @@ The GitHub Actions workflows have been refactored to eliminate code duplication 
 - Prepares ICU
 
 **Inputs**:
-- `xcode-version` (optional, default: "16.4")
+- `xcode-version` (optional, default: "27.2")
 
 #### 2. `.github/actions/setup-ubuntu/action.yml`
 **Purpose**: Sets up Ubuntu build environment
@@ -49,7 +49,7 @@ The GitHub Actions workflows have been refactored to eliminate code duplication 
 - Uploads XCFramework artifact
 
 **Inputs**:
-- `xcode-version` (optional, default: "16.4")
+- `xcode-version` (optional, default: "27.2")
 
 #### 5. `.github/actions/generate-xcframework-cross-workflow/action.yml`
 **Purpose**: Generates XCFramework from artifacts of another workflow run
@@ -58,7 +58,7 @@ The GitHub Actions workflows have been refactored to eliminate code duplication 
 - Used when XCFramework generation is triggered by workflow completion
 
 **Inputs**:
-- `xcode-version` (optional, default: "16.4")
+- `xcode-version` (optional, default: "27.2")
 - `workflow-run-id` (required): ID of the workflow run to download artifacts from
 
 ### Reusable Workflows
@@ -74,7 +74,7 @@ The GitHub Actions workflows have been refactored to eliminate code duplication 
 **Inputs**:
 - `platform` (required): Platform to build
 - `runner` (required): GitHub runner to use
-- `xcode-version` (optional, default: "16.4")
+- `xcode-version` (optional, default: "27.2")
 - `ndk-version` (optional, default: "r30")
 - `setup-emscripten` (optional, default: false)
 
@@ -125,7 +125,7 @@ new-platform:
   with:
     platform: newplatform
     runner: macos-26
-    xcode-version: "16.4"
+    xcode-version: "27.2"
 ```
 
 ### Running Individual Platform
