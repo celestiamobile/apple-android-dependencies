@@ -17,7 +17,7 @@ runs:
       shell: bash
       run: |
         set -e -o pipefail
-        sudo xcode-select -s /Applications/Xcode_${{ inputs.xcode-version }}.app
+        echo "DEVELOPER_DIR=/Applications/Xcode_${{ inputs.xcode-version }}.app/Contents/Developer" >> "$GITHUB_ENV"
 
     - name: Download iOS Artifacts
       uses: actions/download-artifact@v8

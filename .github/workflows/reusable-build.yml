@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup macOS Environment
-        if: contains(inputs.runner, 'macos') || startsWith(inputs.runner, 'xcode-')
+        if: runner.os == 'macOS'
         uses: ./.github/actions/setup-macos
         with:
           xcode-version: ${{ inputs.xcode-version }}
@@ -62,12 +62,12 @@ jobs:
         run: |
           set -e -o pipefail
           cd emsdk
-          echo "SDK_PATH=$(pwd)" >> $GITHUB_ENV
+          echo "SDK_PATH=$(pwd)" >> "$GITHUB_ENV"
           source ./emsdk_env.sh
 
       - name: Set SDK Path for Android
         if: contains(inputs.runner, 'ubuntu')
-        run: echo "SDK_PATH=$ANDROID_NDK_ROOT" >> $GITHUB_ENV
+        run: echo "SDK_PATH=$ANDROID_NDK_ROOT" >> "$GITHUB_ENV"
 
       - name: Build Platform
         uses: ./.github/actions/build-platform

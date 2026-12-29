@@ -7,6 +7,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
     inputs:
+      local_mac:
+        description: 'Use the self-hosted Mac for Apple builds and packaging on main'
+        type: boolean
+        default: false
       release_version:
         description: 'Release version (e.g., 1.0). If provided, will create a GitHub release'
         required: false
@@ -27,37 +31,37 @@ jobs:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: ios
-      runner: xcode-27
+      runner: &apple_runner ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.local_mac && 'local-xcode-27' || 'xcode-27' }}
 
   ios-simulator:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: iossim
-      runner: xcode-27
+      runner: *apple_runner
 
   visionos:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: visionos
-      runner: xcode-27
+      runner: *apple_runner
 
   visionos-simulator:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: visionossim
-      runner: xcode-27
+      runner: *apple_runner
 
   macos:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: mac
-      runner: xcode-27
+      runner: *apple_runner
 
   mac-catalyst:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: catalyst
-      runner: xcode-27
+      runner: *apple_runner
 
   # Cross-platform builds
   android:
@@ -75,7 +79,7 @@ jobs:
 
   xcframework:
     name: Generate XCFramework
-    runs-on: xcode-27
+    runs-on: *apple_runner
     needs: [ios, ios-simulator, visionos, visionos-simulator, macos, mac-catalyst]
     steps:
       - name: Checkout

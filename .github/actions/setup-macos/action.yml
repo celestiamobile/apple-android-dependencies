@@ -14,14 +14,19 @@ runs:
       shell: bash
       run: |
         set -e -o pipefail
-        sudo xcode-select -s /Applications/Xcode_${{ inputs.xcode-version }}.app
+        export DEVELOPER_DIR="/Applications/Xcode_${{ inputs.xcode-version }}.app/Contents/Developer"
+        echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
         xcodebuild -version
+
+    - name: Remove conflicting Python links on hosted runners
+      if: runner.environment == 'github-hosted'
+      shell: bash
+      run: rm -rf /usr/local/bin/2to3* /usr/local/bin/idle3* /usr/local/bin/pydoc* /usr/local/bin/python* /usr/local/share/man/man1/python* /usr/local/lib/pkgconfig/python* /usr/local/Frameworks/Python.framework
 
     - name: Install Dependencies
       shell: bash
       run: |
         set -e -o pipefail
-        rm -rf /usr/local/bin/2to3* /usr/local/bin/idle3* /usr/local/bin/pydoc* /usr/local/bin/python* /usr/local/share/man/man1/python* /usr/local/lib/pkgconfig/python* /usr/local/Frameworks/Python.framework
         brew install meson wget cmake zsh yasm nasm tcsh pkg-config
 
     - name: Download Dependencies

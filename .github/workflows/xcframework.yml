@@ -6,11 +6,20 @@ on:
     types:
       - completed
   workflow_dispatch:
+    inputs:
+      local_mac:
+        description: 'Use the self-hosted Mac for a trusted main build'
+        type: boolean
+        default: false
+      run_id:
+        description: 'Build All Platforms run ID containing the Apple artifacts'
+        type: string
+        required: true
 
 jobs:
   xcframework:
     name: Generate XCFramework
-    runs-on: xcode-27
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.local_mac && 'local-xcode-27' || 'xcode-27' }}
     if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
     steps:
       - name: Checkout
@@ -19,4 +28,4 @@ jobs:
       - name: Generate XCFramework
         uses: ./.github/actions/generate-xcframework-cross-workflow
         with:
-          workflow-run-id: ${{ github.event.workflow_run.id }}
+          workflow-run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
