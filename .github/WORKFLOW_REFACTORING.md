@@ -22,7 +22,7 @@ offers the same runner choice.
 - Prepares ICU
 
 **Inputs**:
-- `xcode-version` (optional, default: "27.2")
+- `xcode-version` (optional, default: "27.3")
 
 #### 2. `.github/actions/setup-ubuntu/action.yml`
 **Purpose**: Sets up Ubuntu build environment
@@ -55,7 +55,7 @@ offers the same runner choice.
 - Uploads XCFramework artifact
 
 **Inputs**:
-- `xcode-version` (optional, default: "27.2")
+- `xcode-version` (optional, default: "27.3")
 
 #### 5. `.github/actions/generate-xcframework-cross-workflow/action.yml`
 **Purpose**: Generates XCFramework from artifacts of another workflow run
@@ -64,7 +64,7 @@ offers the same runner choice.
 - Used when XCFramework generation is triggered by workflow completion
 
 **Inputs**:
-- `xcode-version` (optional, default: "27.2")
+- `xcode-version` (optional, default: "27.3")
 - `workflow-run-id` (required): ID of the workflow run to download artifacts from
 
 ### Reusable Workflows
@@ -80,7 +80,7 @@ offers the same runner choice.
 **Inputs**:
 - `platform` (required): Platform to build
 - `runner` (required): GitHub runner to use
-- `xcode-version` (optional, default: "27.2")
+- `xcode-version` (optional, default: "27.3")
 - `ndk-version` (optional, default: "r30")
 - `setup-emscripten` (optional, default: false)
 
@@ -131,7 +131,7 @@ new-platform:
   with:
     platform: newplatform
     runner: macos-26
-    xcode-version: "27.2"
+    xcode-version: "27.3"
 ```
 
 ### Running Individual Platform
