@@ -5,7 +5,9 @@ The GitHub Actions workflows have been refactored to eliminate code duplication 
 
 For a manual **Build All Platforms** run on `main`, select `local_mac` to
 use a `local-xcode-27` runner for the six Apple builds and XCFramework
-packaging. Android, Emscripten and release jobs stay hosted. The standalone
+packaging. Select `local_emscripten` independently to run Emscripten on
+the self-hosted Mac. Both options default to off. Android and release
+jobs stay hosted. The standalone
 **Generate XCFramework** workflow takes the source build's `run_id` and
 offers the same runner choice.
 

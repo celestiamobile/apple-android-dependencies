@@ -11,6 +11,10 @@ on:
         description: 'Use the self-hosted Mac for Apple builds and packaging on main'
         type: boolean
         default: false
+      local_emscripten:
+        description: 'Use the self-hosted Mac for Emscripten on main'
+        type: boolean
+        default: false
       release_version:
         description: 'Release version (e.g., 1.0). If provided, will create a GitHub release'
         required: false
@@ -74,7 +78,7 @@ jobs:
     uses: ./.github/workflows/reusable-build.yml
     with:
       platform: emscripten
-      runner: xcode-27
+      runner: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.local_emscripten && 'local-xcode-27' || 'xcode-27' }}
       setup-emscripten: true
 
   xcframework:
