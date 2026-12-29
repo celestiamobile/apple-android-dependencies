@@ -48,10 +48,6 @@ compile_gettext "arm64"  "${CC_ARM64}" "${HOST_ARM64}"
 fat_create_and_clean "libintl"
 create_xcframework "libintl" "gettext" "libintl"
 
-compile_libepoxy "arm64"
-fat_create_and_clean "libGL"
-create_xcframework "libGL" "libepoxy" "libepoxy"
-
 mkdir -p $INCLUDE_PATH/angle
 unarchive_and_enter $OPENGL_VERSION ".tar.gz"
 cp -r api/* $INCLUDE_PATH/angle/
@@ -62,9 +58,9 @@ cp -r api/EGL $INCLUDE_PATH/angle/
 cp -r api/EGL $INCLUDE_PATH/angle/
 cd ..
 
-compile_libepoxy_angle "arm64"
-fat_create_and_clean "libGL_angle"
-create_xcframework "libGL_angle" "libepoxy_angle" "libepoxy_angle"
+compile_libepoxy "arm64"
+fat_create_and_clean "libGL"
+create_xcframework "libGL" "libepoxy" "libepoxy"
 
 compile_icu "arm64" "${CC_ARM64}" "${HOST_ARM64}"
 fat_create_and_clean "libicu"
