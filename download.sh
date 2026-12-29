@@ -53,7 +53,7 @@ wget "https://github.com/KhronosGroup/OpenGL-Registry/tarball/6af574a14089ccfee8
 
 wget "https://github.com/KhronosGroup/EGL-Registry/tarball/aa39a34729e6d20b0b982e279c351976a5c91075" -O "${EGL_VERSION}.tar.gz" --no-check-certificate
 
-wget "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/${JPEG_TURBO_VERSION}.tar.gz" --no-check-certificate
+wget "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/${JPEG_TURBO_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://codeload.github.com/mackron/miniaudio/tar.gz/refs/tags/0.11.26" -O "${MINIAUDIO_VERSION}.tar.gz" --no-check-certificate
 
@@ -66,10 +66,10 @@ wget "https://github.com/nih-at/libzip/releases/download/v1.12.1/${LIBZIP_VERSIO
 
 # wget "https://storage.googleapis.com/aom-releases/${AOM_VERSION}.tar.gz" -O "${AOM_VERSION}.tar.gz" --no-check-certificate
 
-BOOST_DOWNLOAD_NAME="boost-1.92.0-cmake"
-wget "https://github.com/boostorg/boost/releases/download/boost-1.92.0/${BOOST_DOWNLOAD_NAME}.tar.xz" -O "${BOOST_VERSION}.tar.xz" --no-check-certificate
+BOOST_DOWNLOAD_NAME="boost-1.93.0-cmake"
+wget "https://github.com/boostorg/boost/releases/download/boost-1.93.0/${BOOST_DOWNLOAD_NAME}.tar.xz" -O "${BOOST_VERSION}.tar.xz" --no-check-certificate
 
-FAST_FLOAT_DOWNLOAD_NAME="v9.0.0.tar.gz"
+FAST_FLOAT_DOWNLOAD_NAME="v9.0.2.tar.gz"
 wget "https://github.com/fastfloat/fast_float/archive/refs/tags/${FAST_FLOAT_DOWNLOAD_NAME}" -O "${FAST_FLOAT_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://ffmpeg.org/releases/${FFMPEG_VERSION}.tar.gz" --no-check-certificate
