@@ -38,8 +38,6 @@ wget "https://github.com/zeux/meshoptimizer/archive/refs/tags/${MESHOPTIMIZER_DO
 
 wget "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/${EIGEN_VERSION}.tar.gz" --no-check-certificate
 
-wget "https://gitlab.com/libeigen/eigen/-/archive/3.4.1/${EIGEN_LEGACY_VERSION}.tar.gz" --no-check-certificate
-
 ICU_DOWNLOAD_NAME="icu4c-79.1-sources.tgz"
 wget "https://github.com/unicode-org/icu/releases/download/release-79.1/${ICU_DOWNLOAD_NAME}" -O "${ICU_VERSION}.tgz" --no-check-certificate
 
@@ -58,7 +56,7 @@ wget "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/${J
 wget "https://codeload.github.com/mackron/miniaudio/tar.gz/refs/tags/0.11.26" -O "${MINIAUDIO_VERSION}.tar.gz" --no-check-certificate
 
 
-wget "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/${SDL2_VERSION}.tar.gz" --no-check-certificate
+wget "https://github.com/libsdl-org/SDL/releases/download/release-3.4.10/${SDL3_VERSION}.tar.gz" --no-check-certificate
 
 wget "https://github.com/nih-at/libzip/releases/download/v1.12.1/${LIBZIP_VERSION}.tar.gz" --no-check-certificate
 
